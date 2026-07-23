@@ -15,12 +15,6 @@ ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
 
 def main() -> int:
     summary = campaign.main()
-    subprocess.run(
-        [sys.executable, str(Path(__file__).with_name("independent_check.py"))],
-        cwd=ROOT,
-        check=True,
-    )
-    summary = json.loads((ARTIFACT_ROOT / "summary.json").read_text(encoding="utf-8"))
     blocked = [
         result["claim"]
         for result in summary["results"]
@@ -55,6 +49,11 @@ def main() -> int:
             flush=True,
         )
         return 1
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("independent_check.py"))],
+        cwd=ROOT,
+        check=True,
+    )
     return 0
 
 
