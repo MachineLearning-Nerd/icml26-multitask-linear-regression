@@ -1,0 +1,19 @@
+{
+  "anchors": {
+    "algorithm_1": "#alg1",
+    "assumption_1": "#Thmassumption1",
+    "glm_assumption": "#Thmassumption2",
+    "task_relatedness": "#Thmdefinition1",
+    "theorem_2": "#Thmtheorem2",
+    "theorem_3": "#Thmtheorem3",
+    "theorem_4": "#Thmtheorem4"
+  },
+  "bytes": 1418944,
+  "retrieval": {
+    "explicit_user_agent": true,
+    "retrieved_at": "2026-07-23T09:32:00Z",
+    "url": "https://ar5iv.labs.arxiv.org/html/2605.17126"
+  },
+  "sha256": "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33",
+  "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety"
+}

@@ -54,6 +54,32 @@ def main() -> int:
         cwd=ROOT,
         check=True,
     )
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("build_report.py"))],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "marimo",
+            "check",
+            str(ROOT / "notebooks" / "multitask_regression_reproduction.py"),
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("prepare_release.py"))],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("release_gate.py"))],
+        cwd=ROOT,
+        check=True,
+    )
     return 0
 
 

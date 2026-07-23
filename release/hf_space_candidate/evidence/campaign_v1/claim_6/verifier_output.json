@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "admm_converged": true,
+    "admm_exact_objective_agreement": true,
+    "exact_solver_gradient_small": true,
+    "independent_scipy_agreement": true,
+    "prediction_space_identity": true,
+    "squared_control_degree_two": true,
+    "squared_negative_has_gap": true,
+    "unsquared_positive_homogeneity": true
+  },
+  "claim": 6,
+  "implementation_sha256": "077880ed0f15367b410f632aea25d3e07f5f7b9279f95ba38fcfd03d890533c6",
+  "runtime_s": 0.09991754201473668,
+  "verdict": "VERIFIED"
+}

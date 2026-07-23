@@ -1,0 +1,6 @@
+{
+  "control": "historical squared Sigma penalty",
+  "exact_objective_gap": 5.785453112852327,
+  "expected_failure_observed": true,
+  "passed_exact_objective": false
+}

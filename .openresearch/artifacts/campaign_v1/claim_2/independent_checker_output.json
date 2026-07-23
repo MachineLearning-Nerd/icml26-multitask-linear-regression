@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "claim2_all_solvers_converged": true,
+    "claim2_all_sweeps_present": true,
+    "claim2_analytic_pooling_negative_fails": true,
+    "claim2_has_480_heldout_instances": true,
+    "claim2_no_oracle_inputs": true,
+    "claim2_raw_m_slope": true,
+    "claim2_raw_n_slope": true,
+    "claim2_raw_transfer_threshold": true,
+    "claim2_reported_max_matches_raw": true,
+    "claim_is_verified": true,
+    "contract_claim_id_matches": true,
+    "fixed_command_matches": true,
+    "negative_control_failed_as_expected": true,
+    "paper_hash_matches": true,
+    "reported_checks_all_true": true,
+    "required_claim_files_present": true,
+    "verdict_vocabulary_valid": true,
+    "verifier_claim_id_matches": true
+  },
+  "passed": true
+}

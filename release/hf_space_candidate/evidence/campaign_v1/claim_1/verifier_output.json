@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "all_heldout_normalized_errors_le_1_25": true,
+    "all_modes_present": true,
+    "n_slope_upper_ci_below_minus_0_55": true,
+    "negative_transfer_for_all_tasks_fails": true,
+    "solvers_converged": true
+  },
+  "claim": 1,
+  "instances": 320,
+  "max_normalized_safety": 1.215486425512729,
+  "n_slope": -0.8955391413405794,
+  "n_slope_95ci": [
+    -0.9644513751520786,
+    -0.8233636153516488
+  ],
+  "runtime_s": 1.3830624170368537,
+  "task_evaluations": 19200,
+  "verdict": "VERIFIED"
+}

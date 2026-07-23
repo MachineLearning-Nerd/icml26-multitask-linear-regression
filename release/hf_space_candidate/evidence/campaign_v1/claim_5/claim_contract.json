@@ -1,0 +1,36 @@
+{
+  "allowed_verdicts": [
+    "VERIFIED",
+    "FALSIFIED",
+    "BLOCKED"
+  ],
+  "claim_id": 5,
+  "direct_target": "Theorem 4 joint bounded-domain GLM safety and transfer",
+  "fixed_command": "uv run --frozen python repro/src/verify_mtr.py",
+  "paper": {
+    "anchors": {
+      "algorithm_1": "#alg1",
+      "assumption_1": "#Thmassumption1",
+      "glm_assumption": "#Thmassumption2",
+      "task_relatedness": "#Thmdefinition1",
+      "theorem_2": "#Thmtheorem2",
+      "theorem_3": "#Thmtheorem3",
+      "theorem_4": "#Thmtheorem4"
+    },
+    "arxiv": "2605.17126",
+    "bytes": 1418944,
+    "retrieved_at": "2026-07-23T09:32:00Z",
+    "sha256": "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33",
+    "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+    "url": "https://ar5iv.labs.arxiv.org/html/2605.17126"
+  },
+  "pass_conditions": [
+    "joint Algorithm 1 solver converges",
+    "all estimates lie strictly inside C=B(0,xi)",
+    "bounded predictors and positive curvature are audited",
+    "every normalized safety/transfer error <= 1.5",
+    "m-slope upper 95% CI < -0.45",
+    "independent-logistic negative control has no m-transfer slope"
+  ],
+  "verdict_if_all_pass": "VERIFIED"
+}

@@ -1,0 +1,21 @@
+{
+  "admm": {
+    "converged": true,
+    "dual_residual": 5.301502385630757e-07,
+    "iterations": 68,
+    "objective": 18.006166636514454,
+    "primal_residual": 1.3005232409557276e-07
+  },
+  "admm_theta_omitted_from_json": true,
+  "exact_objective": 18.006166636513797,
+  "max_prediction_identity_abs_error": 5.329070518200751e-15,
+  "scipy_huber_objectives": [
+    18.00616663651381,
+    18.0061666365138,
+    18.006166636513814
+  ],
+  "squared_candidate_exact_objective": 23.791619749366124,
+  "squared_candidate_objective_gap": 5.785453112852327,
+  "squared_ratio_p2v_over_pv": 4.0,
+  "unsquared_ratio_p2v_over_pv": 2.0
+}

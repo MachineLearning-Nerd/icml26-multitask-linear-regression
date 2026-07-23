@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "claim3_constructive_cases_present": true,
+    "claim3_eigendecay_exact_B": true,
+    "claim3_paper_example_exact_B": true,
+    "claim3_rank_deficient_exact_B": true,
+    "claim_is_verified": true,
+    "contract_claim_id_matches": true,
+    "fixed_command_matches": true,
+    "negative_control_failed_as_expected": true,
+    "paper_hash_matches": true,
+    "reported_checks_all_true": true,
+    "required_claim_files_present": true,
+    "verdict_vocabulary_valid": true,
+    "verifier_claim_id_matches": true
+  },
+  "passed": true
+}

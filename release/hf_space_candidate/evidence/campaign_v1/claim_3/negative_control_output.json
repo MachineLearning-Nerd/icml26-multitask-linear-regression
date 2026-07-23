@@ -1,0 +1,6 @@
+{
+  "B": "infinity",
+  "control": "task has an informative direction outside range(Sigma_S)",
+  "expected_failure_observed": true,
+  "passed_balancedness": false
+}

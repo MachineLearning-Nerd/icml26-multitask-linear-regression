@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "claim4_comparability_case_count": true,
+    "claim4_fallback_case_count": true,
+    "claim4_projection_case_count": true,
+    "claim4_raw_comparability": true,
+    "claim4_raw_fallback_threshold": true,
+    "claim4_raw_projection_nonincrease": true,
+    "claim4_reported_fallback_matches_raw": true,
+    "claim_is_verified": true,
+    "contract_claim_id_matches": true,
+    "fixed_command_matches": true,
+    "negative_control_failed_as_expected": true,
+    "paper_hash_matches": true,
+    "reported_checks_all_true": true,
+    "required_claim_files_present": true,
+    "verdict_vocabulary_valid": true,
+    "verifier_claim_id_matches": true
+  },
+  "passed": true
+}

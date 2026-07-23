@@ -1,0 +1,15 @@
+{
+  "control": "independent per-task logistic regression",
+  "expected_failure_observed": true,
+  "independent_m_slope": -0.011589739653756013,
+  "independent_m_slope_95ci": [
+    -0.068340072631548,
+    0.04811281339993882
+  ],
+  "joint_m_slope": -1.0197039439562734,
+  "joint_m_slope_95ci": [
+    -1.2539009942958137,
+    -0.777950869722496
+  ],
+  "passed_transfer_scaling": false
+}

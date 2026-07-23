@@ -1,0 +1,5 @@
+{
+  "control": "replace exact nu by 0.9*nu",
+  "passed_comparability": false,
+  "worst_eigenvector_violation_observed": true
+}

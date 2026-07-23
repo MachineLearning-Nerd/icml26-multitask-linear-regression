@@ -1,0 +1,134 @@
+{
+  "all_passed": true,
+  "checker": "independent_check.py",
+  "claims": {
+    "1": {
+      "checks": {
+        "claim1_all_geometry_modes_present": true,
+        "claim1_all_solvers_converged": true,
+        "claim1_has_320_heldout_instances": true,
+        "claim1_raw_n_slope": true,
+        "claim1_raw_safety_threshold": true,
+        "claim1_reported_max_matches_raw": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    },
+    "2": {
+      "checks": {
+        "claim2_all_solvers_converged": true,
+        "claim2_all_sweeps_present": true,
+        "claim2_analytic_pooling_negative_fails": true,
+        "claim2_has_480_heldout_instances": true,
+        "claim2_no_oracle_inputs": true,
+        "claim2_raw_m_slope": true,
+        "claim2_raw_n_slope": true,
+        "claim2_raw_transfer_threshold": true,
+        "claim2_reported_max_matches_raw": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    },
+    "3": {
+      "checks": {
+        "claim3_constructive_cases_present": true,
+        "claim3_eigendecay_exact_B": true,
+        "claim3_paper_example_exact_B": true,
+        "claim3_rank_deficient_exact_B": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    },
+    "4": {
+      "checks": {
+        "claim4_comparability_case_count": true,
+        "claim4_fallback_case_count": true,
+        "claim4_projection_case_count": true,
+        "claim4_raw_comparability": true,
+        "claim4_raw_fallback_threshold": true,
+        "claim4_raw_projection_nonincrease": true,
+        "claim4_reported_fallback_matches_raw": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    },
+    "5": {
+      "checks": {
+        "claim5_all_joint_solvers_converged": true,
+        "claim5_has_18_scaling_instances": true,
+        "claim5_has_36_factorial_instances": true,
+        "claim5_positive_curvature": true,
+        "claim5_raw_domain_constraint": true,
+        "claim5_raw_itl_negative_slope": true,
+        "claim5_raw_joint_m_slope": true,
+        "claim5_raw_predictor_bound": true,
+        "claim5_raw_safety_threshold": true,
+        "claim5_raw_transfer_threshold": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    },
+    "6": {
+      "checks": {
+        "claim6_implementation_hash_matches": true,
+        "claim6_raw_admm_objective": true,
+        "claim6_raw_degree_one": true,
+        "claim6_raw_prediction_identity": true,
+        "claim6_raw_scipy_objective": true,
+        "claim6_squared_negative_degree_two": true,
+        "claim6_squared_negative_gap": true,
+        "claim_is_verified": true,
+        "contract_claim_id_matches": true,
+        "fixed_command_matches": true,
+        "negative_control_failed_as_expected": true,
+        "paper_hash_matches": true,
+        "reported_checks_all_true": true,
+        "required_claim_files_present": true,
+        "verdict_vocabulary_valid": true,
+        "verifier_claim_id_matches": true
+      },
+      "passed": true
+    }
+  },
+  "imports_campaign_or_mtr": false
+}

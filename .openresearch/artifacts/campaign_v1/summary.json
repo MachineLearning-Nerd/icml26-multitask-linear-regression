@@ -1,0 +1,162 @@
+{
+  "all_claims_terminal": true,
+  "git_sha": "f54a78e664a5151ef9df1522c107efbff95c8c7c",
+  "paper": {
+    "anchors": {
+      "algorithm_1": "#alg1",
+      "assumption_1": "#Thmassumption1",
+      "glm_assumption": "#Thmassumption2",
+      "task_relatedness": "#Thmdefinition1",
+      "theorem_2": "#Thmtheorem2",
+      "theorem_3": "#Thmtheorem3",
+      "theorem_4": "#Thmtheorem4"
+    },
+    "arxiv": "2605.17126",
+    "bytes": 1418944,
+    "retrieved_at": "2026-07-23T09:32:00Z",
+    "sha256": "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33",
+    "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+    "url": "https://ar5iv.labs.arxiv.org/html/2605.17126"
+  },
+  "results": [
+    {
+      "checks": {
+        "all_heldout_normalized_errors_le_1_25": true,
+        "all_modes_present": true,
+        "n_slope_upper_ci_below_minus_0_55": true,
+        "negative_transfer_for_all_tasks_fails": true,
+        "solvers_converged": true
+      },
+      "claim": 1,
+      "instances": 320,
+      "max_normalized_safety": 1.215486425512729,
+      "n_slope": -0.8955391413405794,
+      "n_slope_95ci": [
+        -0.9644513751520786,
+        -0.8233636153516488
+      ],
+      "runtime_s": 1.3830624170368537,
+      "task_evaluations": 19200,
+      "verdict": "VERIFIED"
+    },
+    {
+      "checks": {
+        "all_normalized_inlier_errors_le_1": true,
+        "m_slope_ci_in_target": true,
+        "n_slope_ci_in_target": true,
+        "no_oracle_inputs": true,
+        "pooling_negative_control_fails": true,
+        "solvers_converged": true
+      },
+      "claim": 2,
+      "instances": 480,
+      "m_slope": -1.007176456853395,
+      "m_slope_95ci": [
+        -1.0641963217073143,
+        -0.9423121764787508
+      ],
+      "max_normalized_inlier_error": 0.24658728970864324,
+      "n_slope": -1.000000000000001,
+      "n_slope_95ci": [
+        -1.0454770918046952,
+        -0.9509086643888384
+      ],
+      "runtime_s": 1.3129427920212038,
+      "verdict": "VERIFIED"
+    },
+    {
+      "cases": [
+        {
+          "B": 1.0,
+          "case": "shared_rank_deficient",
+          "expected_B": 1.0,
+          "rho_min": 0.0
+        },
+        {
+          "B": 1.0000000000000004,
+          "case": "severe_eigendecay",
+          "expected_B": 1.0,
+          "prior_inverse_rho_squared": 1e+16,
+          "rho_min": 1e-08
+        },
+        {
+          "B": 2.6666666666666665,
+          "case": "paper_zero_task_example",
+          "expected_B": 2.6666666666666665,
+          "rho_min": 0.0
+        }
+      ],
+      "checks": {
+        "decaying_finite_B": true,
+        "negative_disjoint_support_is_infinite": true,
+        "paper_example_exact_B": true,
+        "rank_deficient_finite_B": true
+      },
+      "claim": 3,
+      "runtime_s": 0.02314837498124689,
+      "verdict": "VERIFIED"
+    },
+    {
+      "checks": {
+        "comparability_all_directions": true,
+        "nu_infinite_fallback_covered": true,
+        "projection_inside_ball": true,
+        "projection_nonincrease": true,
+        "underestimated_nu_control_violates": true
+      },
+      "claim": 4,
+      "max_fallback_normalized_gap": 0.5340931211125345,
+      "max_risk_ratio_over_nu": 1.0,
+      "runtime_s": 0.2440954580088146,
+      "verdict": "VERIFIED"
+    },
+    {
+      "alpha_l": 0.07010371654510807,
+      "alpha_u": 0.25,
+      "checks": {
+        "bounded_predictors": true,
+        "itl_negative_control_has_no_transfer": true,
+        "joint_improves_inlier_mean": true,
+        "joint_solvers_converged": true,
+        "m_slope_upper_ci_below_minus_0_45": true,
+        "positive_curvature": true,
+        "safety_normalized_le_1_5": true,
+        "strictly_inside_domain": true,
+        "transfer_normalized_le_1_5": true
+      },
+      "claim": 5,
+      "itl_m_slope": -0.011589739653756013,
+      "itl_m_slope_95ci": [
+        -0.068340072631548,
+        0.04811281339993882
+      ],
+      "m_slope": -1.0197039439562734,
+      "m_slope_95ci": [
+        -1.2539009942958137,
+        -0.777950869722496
+      ],
+      "max_safety_normalized": 0.5502902046170558,
+      "max_transfer_normalized": 0.647330389831959,
+      "runtime_s": 3.062567625020165,
+      "verdict": "VERIFIED"
+    },
+    {
+      "checks": {
+        "admm_converged": true,
+        "admm_exact_objective_agreement": true,
+        "exact_solver_gradient_small": true,
+        "independent_scipy_agreement": true,
+        "prediction_space_identity": true,
+        "squared_control_degree_two": true,
+        "squared_negative_has_gap": true,
+        "unsquared_positive_homogeneity": true
+      },
+      "claim": 6,
+      "implementation_sha256": "077880ed0f15367b410f632aea25d3e07f5f7b9279f95ba38fcfd03d890533c6",
+      "runtime_s": 0.09991754201473668,
+      "verdict": "VERIFIED"
+    }
+  ],
+  "runtime_s": 6.2237027090159245,
+  "verified_count": 6
+}
