@@ -15,7 +15,9 @@ prediction disagreement, not raw parameter distance. The prior judged artifact
 received **4/12** because its dimensions were toy-sized, it squared the stated
 seminorm, and several checks were proxies. This campaign replaces those checks
 with source-anchored contracts and held-out evidence. It does **not** claim a new
-judge score; the live judge has not evaluated this revision.
+judge score. The additive evidence is published at Hugging Face revision
+`841c71e9cae14bcef83c6ec1451e1e5f95443796` and is awaiting live-judge
+evaluation.
 
 ## What was implemented
 
@@ -107,7 +109,7 @@ squared penalty has a visible positive gap.
 | [faithful solver](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/faithful-seminorm-solver-and-direct-claim-contra) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
 | [theory-sized q](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/theory-sized-q-and-adversarial-pooling-control) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
 | [held-out winner](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/held-out-constants-and-analytic-negative-control) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
-| [durable release gate](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-evidence-and-publication-artifacts) | report, notebook, protected subset, upload manifests | cumulative six-claim and release gate PASS; HF not published |
+| [durable release gate](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-evidence-and-publication-artifacts) | report, notebook, protected subset, upload manifests | cumulative six-claim and release gate PASS; HF revision `841c71e9…` awaiting judge |
 
 Every experiment used the exact command:
 
@@ -131,8 +133,8 @@ Face compute was used, so compute cost was $0.
   and cross-checks the solved submodel with independent optimization.
 - Claim 1's 1.25 constant was fixed after calibration on seeds 0–19 and then
   evaluated only on disjoint seeds 20–59. The calibration history is retained.
-- This report records local evidence only. A score change would require an
-  explicitly approved Space publication and a later live-judge verdict.
+- The Space publication is complete, but the latest live verdict remains 4/12.
+  A score change requires a later judge evaluation of revision `841c71e9…`.
 
 ## Reproduce or audit
 

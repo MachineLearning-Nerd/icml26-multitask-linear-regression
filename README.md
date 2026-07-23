@@ -3,7 +3,11 @@
 > **Reproduction status (2026-07-23):** all six paper claims are `VERIFIED`
 > under explicit finite machine contracts on held-out local-CPU evidence. This
 > is not a new judge verdict: the latest live assessment remains **4/12** at
-> Hugging Face revision `d1b760f8924ad96e1cdebe531b9cd89ceadbc8fb`.
+> judged revision `d1b760f8924ad96e1cdebe531b9cd89ceadbc8fb`. The additive
+> evidence is published to the existing
+> [Hugging Face Space](https://huggingface.co/spaces/DineshAI/D5Ijcnz1L9)
+> at revision `841c71e9cae14bcef83c6ec1451e1e5f95443796` and is awaiting
+> live-judge evaluation.
 
 [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/blob/master/notebooks/multitask_regression_reproduction.py)
 
@@ -40,7 +44,7 @@ of a formal proof or unrestricted full-scale replication.
 | [`orx/faithful-seminorm-solver-and-direct-claim-contra`](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/faithful-seminorm-solver-and-direct-claim-contra) | Implement the unsquared objective and six direct contracts | `uv run --frozen python repro/src/verify_mtr.py` | Fail-closed: Claims 1–2 blocked; Claims 3–6 verified | local CPU, 35 s |
 | [`orx/theory-sized-q-and-adversarial-pooling-control`](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/theory-sized-q-and-adversarial-pooling-control) | Instantiate source-compliant `q` and strengthen pooling control | `uv run --frozen python repro/src/verify_mtr.py` | Fail-closed: two contract-calibration issues remained | local CPU, 35 s |
 | [`orx/held-out-constants-and-analytic-negative-control`](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/held-out-constants-and-analytic-negative-control) | Validate on disjoint seeds 20–59 and use an analytic aligned-outlier negative | `uv run --frozen python repro/src/verify_mtr.py` | Six `VERIFIED`; independent checker `PASS` | local CPU, 55 s |
-| [`orx/durable-evidence-and-publication-artifacts`](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-evidence-and-publication-artifacts) | Add the report, notebook, protected Space subset, and text-only release manifests | `uv run --frozen python repro/src/verify_mtr.py` | Cumulative six-claim and release gate `PASS`; not published to HF | local CPU, 40 s |
+| [`orx/durable-evidence-and-publication-artifacts`](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-evidence-and-publication-artifacts) | Add the report, notebook, protected Space subset, and text-only release manifests | `uv run --frozen python repro/src/verify_mtr.py` | Cumulative six-claim and release gate `PASS`; candidate published at HF revision `841c71e9…` and awaiting judge | local CPU, 40 s |
 
 The same repository-level `.venv`, Python 3.12.11 pin, `pyproject.toml`, and
 `uv.lock` are used throughout. No GPU or paid Hugging Face compute was used;
