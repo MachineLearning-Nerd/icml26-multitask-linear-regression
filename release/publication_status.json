@@ -1,0 +1,15 @@
+{
+  "awaiting_judge": true,
+  "current_live_judged_revision": "841c71e9cae14bcef83c6ec1451e1e5f95443796",
+  "current_live_score": "6/12",
+  "github_mirror_status": "published",
+  "hf_file_count": 184,
+  "hf_revision": "615f505cbe34e903ab2532a11d4fc3c6c2135034",
+  "hf_space_id": "DineshAI/D5Ijcnz1L9",
+  "hf_upload_path_count": 96,
+  "published_at": "2026-07-23T13:13:13+00:00",
+  "scientific_git_sha": "0b0ffd72a50d6879ac96162ab069cf2150996980",
+  "verdict_dataset_revision": "23dc28b203ddff73236b5a5a131ab0a23a607929",
+  "winning_branch": "orx/durable-v2-candidate-with-hf-cpu-receipt",
+  "winning_git_sha": "e58e04e49a6812f5a585b2a78b85222984966f0b"
+}

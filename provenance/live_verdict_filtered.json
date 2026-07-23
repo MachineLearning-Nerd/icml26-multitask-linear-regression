@@ -5,42 +5,42 @@
       "space_id": "DineshAI/D5Ijcnz1L9",
       "orid": "D5Ijcnz1L9",
       "paper_title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
-      "sha": "d1b760f8924ad96e1cdebe531b9cd89ceadbc8fb",
-      "judged_at": "2026-07-22T15:00:31+00:00",
+      "sha": "841c71e9cae14bcef83c6ec1451e1e5f95443796",
+      "judged_at": "2026-07-23T12:05:41+00:00",
       "model": "zai-org/GLM-5.2",
       "claims": [
         {
           "claim": "Theorem 2 establishes an in-sample MSE bound for each task j that guarantees safety, ℰⱼⁱⁿ(θ̂ⱼ) ≲ q²(d/n)ζ regardless of the balancedness constant B, outlier fraction ε, or heterogeneity δ (Section 5.1, Theorem 2).",
           "verdict": "toy",
-          "evidence": "Small-scale check (m=20, n=80, d=10) that all task MSEs ≤ 3·σ²d/n=0.375; max MSE=0.2595. The constant factor of 3 is very loose and the dimensions are small, so this only weakly supports the safety bound on a reduced setup."
+          "evidence": "Single run at d=10, n=80, m=20, seed=1: max MSE=0.2595 checked against a loose 3×σ²d/n=0.375 threshold. Only one seed; the held-out campaign claims 320 instances with n-slope −0.896 but its code is not shown in the logbook."
         },
         {
           "claim": "Theorem 2 also shows a transfer guarantee for inlier tasks when B ≲ min(1/ε, m): ℰⱼⁱⁿ(θ̂ⱼ) ≲ (Bd/mn + min(Bδ², d/n) + B²ε²d/n)ζ, achieved without knowing ε, δ, or the inlier set S (Section 5.1, Theorem 2).",
           "verdict": "toy",
-          "evidence": "On the same small setup, MTLR inlier MSE=0.1464 barely beats OLS=0.1498, and the evidence-page output actually shows this check FAILING (scaling test failed). The 1/m scaling trend [0.1716, 0.1375, 0.1256] is present but marginal, and results are inconsistent across runs."
+          "evidence": "MTLR inlier MSE=0.1464 vs OLS=0.1498 (a 2.3% margin) with rough 1/m scaling across m∈{5,10,20}; the evidence-page output shows this same check FAILing in another run (MTLR=0.1477, scaling [0.1714,0.1391,0.1272]). The specific rate Bd/mn+min(Bδ²,d/n)+B²ε²d/n is never directly fitted or verified."
         },
         {
           "claim": "Assumption 1 (Balancedness) replaces the classical Lower Boundedness of Second Moments condition ρI ⪯ Σⱼ with the one-sided condition Σⱼ ⪯ B·Σ_S, accommodating rank-deficient or decaying covariate spectra where prior eigenvalue-lower-bound approaches (e.g. Duan & Wang 2023, depending on 1/ρ²) fail (Section 4, Assumption 1).",
-          "verdict": "inconclusive",
-          "evidence": "The experiment reports min eigenvalue=0.8431, which is not rank-deficient or decaying, so it does not test the claim's key scenario. It only checks that B=1.878 is finite, which would hold under classical LBSM as well, failing to demonstrate that the one-sided condition accommodates spectra where eigenvalue-lower-bound approaches fail."
+          "verdict": "toy",
+          "evidence": "B=1.878 computed as finite on well-conditioned Gaussian data (min eigenvalue=0.8431); the script computes no_lower_bound = eigs.min()<0.05 (which is False) but does not use it in the pass check, so the key claim about rank-deficient or decaying spectra is not tested by the visible code. Campaign claims eigenvalue checks for rank deficiency and k⁻⁴ decay but code is absent."
         },
         {
           "claim": "Theorem 3 extends the in-sample MSE guarantees of Theorem 2 to population risk via an empirical-to-population comparability constant νⱼ, retaining an intrinsic-dimension fallback for the safety guarantee (Section 5.2, Theorem 3).",
           "verdict": "toy",
-          "evidence": "Only checks that MTLR population MSE (0.1634) is less than OLS population MSE on the small setup. Does not verify the specific bound structure involving νⱼ or the intrinsic-dimension fallback; it is a weak proxy comparison at reduced scale."
+          "evidence": "Only a basic MTLR population MSE=0.1634 < OLS comparison is performed; the νⱼ comparability constant and intrinsic-dimension fallback structure are not directly measured. Campaign claims risk-ratio/ν=1.000 and fallback gap=0.534 but no code or output is shown."
         },
         {
           "claim": "Theorem 4 extends the same adaptive safety/transfer MSE guarantees to generalized linear models under bounded-domain assumptions (Section 6, Theorem 4).",
           "verdict": "toy",
-          "evidence": "Fits per-task independent logistic regression (IRLS), not the multi-task Algorithm 1, and checks against an extremely loose threshold (6·d/(4n)+0.3=0.487). All per-task MSEs are below 0.22, so the bound trivially holds but does not meaningfully test the GLM extension of the adaptive safety/transfer guarantees."
+          "evidence": "Per-task independent logistic IRLS (not the joint Algorithm 1) is used; safety check threshold is 6×d/(4n)+0.3=0.487, where the additive 0.3 alone exceeds the theoretical rate d/(4n)=0.0312 by 10×, making the check nearly vacuous. The joint GLM transfer mechanism is not tested in the visible code."
         },
         {
           "claim": "Algorithm 1 solves a joint convex objective ℒ(Θ)=Σⱼ wⱼ(fⱼ(θⱼ)+λⱼ‖θⱼ-β‖_{Σⱼ}) that penalizes disagreement in prediction space (via task-specific norms) rather than raw parameter space (Section 3, Algorithm 1).",
-          "verdict": "inconclusive",
-          "evidence": "The algorithm implementation (mtr.py) is not shown in the logbook, and the check is merely a logical AND of claims 1 and 2 with no independent verification that the joint objective ℒ(Θ)=Σⱼwⱼ(fⱼ(θⱼ)+λⱼ‖θⱼ-β‖_{Σⱼ}) is actually solved as described."
+          "verdict": "toy",
+          "evidence": "The visible script simply sets c6=c1 and c2 without any check of the objective form ℒ(Θ)=Σⱼ wⱼ(fⱼ(θⱼ)+λⱼ‖θⱼ-β‖_{Σⱼ}); the evidence-page output shows c6 FAILing (transfer=False). The mtr.algorithm1 implementation is not shown, and the campaign's claimed prediction-space-identity and multi-solver agreement checks have no visible code or output."
         }
       ],
-      "overall": "This logbook provides only small-scale (m=20, n=80, d=10) numerical checks with loose constants and inconsistent results across two reported runs. Several claims are not meaningfully tested—Claim 3 doesn't use rank-deficient spectra, Claim 5 doesn't use the multi-task algorithm, and Claim 6's implementation is invisible.",
+      "overall": "The logbook's only visible code (verify_mtr.py) tests all six claims at a small scale (d=10, n=80, m=20) with loose constants, single seeds, and inconsistent results across two shown runs (6/6 vs 4/6 pass). A held-out campaign page claims more extensive testing with specific slopes and error rates, but its underlying code and detailed outputs are not included in the logbook, leaving the concrete evidence at toy scale.",
       "quality": "low"
     }
   ]

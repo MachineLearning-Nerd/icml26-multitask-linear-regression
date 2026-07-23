@@ -2,6 +2,12 @@
   "paper": "D5Ijcnz1L9",
   "tests_passed": true,
   "publication_gate_passed": true,
+  "publication_performed": true,
+  "publication_status": "awaiting_judge",
+  "space_id": "DineshAI/D5Ijcnz1L9",
+  "published_revision": "615f505cbe34e903ab2532a11d4fc3c6c2135034",
+  "previous_judged_revision": "841c71e9cae14bcef83c6ec1451e1e5f95443796",
+  "current_live_score": "6/12",
   "claims_verified": 6,
   "claims_total": 6,
   "arxiv": "2605.17126"

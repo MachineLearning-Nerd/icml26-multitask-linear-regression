@@ -18,7 +18,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
+ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v2"
 PAPER_SHA256 = "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33"
 FIXED_COMMAND = "uv run --frozen python repro/src/verify_mtr.py"
 
@@ -145,9 +145,10 @@ def check_claim1(checks: dict[str, bool]) -> None:
 def check_claim2(checks: dict[str, bool]) -> None:
     verifier = common_claim_checks(2, checks)
     rows = read_csv(ARTIFACT_ROOT / "claim_2" / "raw_results.csv")
-    require(len(rows) == 480, "claim2_has_480_heldout_instances", checks)
+    require(len(rows) == 1920, "claim2_has_1920_heldout_instances", checks)
     require(
-        {row["sweep"] for row in rows} == {"m", "n", "epsilon"},
+        {row["sweep"] for row in rows}
+        == {"m", "n", "epsilon", "full_rate"},
         "claim2_all_sweeps_present",
         checks,
     )
@@ -181,6 +182,55 @@ def check_claim2(checks: dict[str, bool]) -> None:
         "claim2_raw_n_slope",
         checks,
     )
+    full_rate = [row for row in rows if row["sweep"] == "full_rate"]
+    require(len(full_rate) == 1440, "claim2_full_rate_factorial_size", checks)
+    require(
+        {float(row["B"]) for row in full_rate} == {1.0, 2.0, 4.0}
+        and {float(row["delta_over_rate_knee"]) for row in full_rate}
+        == {0.0, 0.5, 1.0, 2.0}
+        and {float(row["epsilon"]) for row in full_rate}
+        == {0.05, 0.1, 0.2},
+        "claim2_full_rate_factorial_levels",
+        checks,
+    )
+    require(
+        all(row["B_condition_holds"] == "True" for row in full_rate),
+        "claim2_full_rate_B_condition",
+        checks,
+    )
+    for row in rows:
+        B = float(row["B"])
+        m = int(row["m"])
+        n = int(row["n"])
+        d = int(row["d"])
+        epsilon = float(row["epsilon"])
+        delta = float(row["delta"])
+        transfer = B * d / (m * n)
+        heterogeneity = min(B * delta**2, 4.0 * d / n)
+        contamination = 4.0 * B**2 * epsilon**2 * d / n
+        expected = (
+            transfer + heterogeneity + contamination
+        ) * math.log(16.0 * m / 0.05)
+        require(
+            abs(float(row["transfer_component"]) - transfer) <= 1e-12,
+            "claim2_transfer_component_recomputed",
+            checks,
+        )
+        require(
+            abs(float(row["heterogeneity_component"]) - heterogeneity) <= 1e-12,
+            "claim2_heterogeneity_component_recomputed",
+            checks,
+        )
+        require(
+            abs(float(row["contamination_component"]) - contamination) <= 1e-12,
+            "claim2_contamination_component_recomputed",
+            checks,
+        )
+        require(
+            abs(float(row["displayed_transfer_rate"]) - expected) <= 1e-12,
+            "claim2_complete_rate_recomputed",
+            checks,
+        )
     negative_rows = read_csv(
         ARTIFACT_ROOT / "claim_2" / "negative_control_raw.csv"
     )

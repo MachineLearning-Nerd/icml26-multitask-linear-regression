@@ -1,0 +1,79 @@
+[
+  {
+    "bytes": 13829,
+    "page_slug": "v2-source-repro-src-mtr-py",
+    "path": "repro/src/mtr.py",
+    "sha256": "077880ed0f15367b410f632aea25d3e07f5f7b9279f95ba38fcfd03d890533c6",
+    "space_path": "source/campaign_v2/repro/src/mtr.py"
+  },
+  {
+    "bytes": 55248,
+    "page_slug": "v2-source-repro-src-campaign-py",
+    "path": "repro/src/campaign.py",
+    "sha256": "4dde5debecadd41023771f9b009284f141dd4f370425435ff72ca3ab17c7e248",
+    "space_path": "source/campaign_v2/repro/src/campaign.py"
+  },
+  {
+    "bytes": 14748,
+    "page_slug": "v2-source-repro-src-independent-check-py",
+    "path": "repro/src/independent_check.py",
+    "sha256": "34d0e29df0dc6cb7c95c23f839ff3ba952fb3ce4b8740da4c8d2f16ecbdce10f",
+    "space_path": "source/campaign_v2/repro/src/independent_check.py"
+  },
+  {
+    "bytes": 20171,
+    "page_slug": "v2-source-repro-src-build-report-py",
+    "path": "repro/src/build_report.py",
+    "sha256": "0a0316281b5c6154299ec9a4600b55652120b63d0e305587d6f06818326e7ff9",
+    "space_path": "source/campaign_v2/repro/src/build_report.py"
+  },
+  {
+    "bytes": 20599,
+    "page_slug": "v2-source-repro-src-prepare-release-py",
+    "path": "repro/src/prepare_release.py",
+    "sha256": "649e4851b6ca535c43f9d25fee619017a3e2a9cff61345746b49a7669f09ddb8",
+    "space_path": "source/campaign_v2/repro/src/prepare_release.py"
+  },
+  {
+    "bytes": 14206,
+    "page_slug": "v2-source-repro-src-release-gate-py",
+    "path": "repro/src/release_gate.py",
+    "sha256": "85569355127b07f9eed5c0ae7e25579ef0378915bdf83112a2b4ea27a690630c",
+    "space_path": "source/campaign_v2/repro/src/release_gate.py"
+  },
+  {
+    "bytes": 2309,
+    "page_slug": "v2-source-repro-src-verify-mtr-py",
+    "path": "repro/src/verify_mtr.py",
+    "sha256": "4eec850d6cf580e5829b13de9062c690f72999cdd83b7c5ec57fcaf01a66b31c",
+    "space_path": "source/campaign_v2/repro/src/verify_mtr.py"
+  },
+  {
+    "bytes": 415,
+    "page_slug": "v2-source-pyproject-toml",
+    "path": "pyproject.toml",
+    "sha256": "5121e1d215780c52a712b432bb71206d4a2cb348e1c69531f2dba90563f26385",
+    "space_path": "source/campaign_v2/pyproject.toml"
+  },
+  {
+    "bytes": 168131,
+    "page_slug": "v2-source-uv-lock",
+    "path": "uv.lock",
+    "sha256": "d97dd22b493193aa34f67c478f8f38b378e39cf4c4a23e5b6333b71d61923e42",
+    "space_path": "source/campaign_v2/uv.lock"
+  },
+  {
+    "bytes": 8,
+    "page_slug": "v2-source-python-version",
+    "path": ".python-version",
+    "sha256": "43fd694bd564dd2215f51a6b23f6a3712834850225e629d7781c81c71076092d",
+    "space_path": "source/campaign_v2/.python-version"
+  },
+  {
+    "bytes": 2520,
+    "page_slug": "v2-source-provenance-formal-hf-run-v2-json",
+    "path": "provenance/formal_hf_run_v2.json",
+    "sha256": "55fe09f659b3b40fd5c5ec6c371ff2620d1afef8fa82d5310bece369bfd8d73b",
+    "space_path": "source/campaign_v2/provenance/formal_hf_run_v2.json"
+  }
+]

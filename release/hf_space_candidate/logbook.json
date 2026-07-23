@@ -2,9 +2,131 @@
   "agent_view_tokens": 1672,
   "emoji": "\ud83c\udfaf",
   "paper": null,
-  "revision": "held-out-campaign-candidate-v1",
+  "revision": "judge-visible-campaign-v2-candidate",
   "root": {
     "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-mtr-py/page.md",
+                "slug": "v2-source-repro-src-mtr-py",
+                "title": "Source: repro/src/mtr.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-campaign-py/page.md",
+                "slug": "v2-source-repro-src-campaign-py",
+                "title": "Source: repro/src/campaign.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-independent-check-py/page.md",
+                "slug": "v2-source-repro-src-independent-check-py",
+                "title": "Source: repro/src/independent_check.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-build-report-py/page.md",
+                "slug": "v2-source-repro-src-build-report-py",
+                "title": "Source: repro/src/build_report.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-prepare-release-py/page.md",
+                "slug": "v2-source-repro-src-prepare-release-py",
+                "title": "Source: repro/src/prepare_release.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-release-gate-py/page.md",
+                "slug": "v2-source-repro-src-release-gate-py",
+                "title": "Source: repro/src/release_gate.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-repro-src-verify-mtr-py/page.md",
+                "slug": "v2-source-repro-src-verify-mtr-py",
+                "title": "Source: repro/src/verify_mtr.py"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-pyproject-toml/page.md",
+                "slug": "v2-source-pyproject-toml",
+                "title": "Source: pyproject.toml"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-uv-lock/page.md",
+                "slug": "v2-source-uv-lock",
+                "title": "Source: uv.lock"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-python-version/page.md",
+                "slug": "v2-source-python-version",
+                "title": "Source: .python-version"
+              },
+              {
+                "children": [],
+                "file": "pages/v2-source-provenance-formal-hf-run-v2-json/page.md",
+                "slug": "v2-source-provenance-formal-hf-run-v2-json",
+                "title": "Source: provenance/formal_hf_run_v2.json"
+              }
+            ],
+            "file": "pages/v2-implementation/page.md",
+            "slug": "v2-implementation",
+            "title": "V2 Implementation and environment"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-run-output/page.md",
+            "slug": "v2-run-output",
+            "title": "V2 Complete machine output"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-1/page.md",
+            "slug": "v2-claim-1",
+            "title": "V2 Claim 1 \u2014 full evidence"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-2/page.md",
+            "slug": "v2-claim-2",
+            "title": "V2 Claim 2 \u2014 full evidence"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-3/page.md",
+            "slug": "v2-claim-3",
+            "title": "V2 Claim 3 \u2014 full evidence"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-4/page.md",
+            "slug": "v2-claim-4",
+            "title": "V2 Claim 4 \u2014 full evidence"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-5/page.md",
+            "slug": "v2-claim-5",
+            "title": "V2 Claim 5 \u2014 full evidence"
+          },
+          {
+            "children": [],
+            "file": "pages/v2-claim-6/page.md",
+            "slug": "v2-claim-6",
+            "title": "V2 Claim 6 \u2014 full evidence"
+          }
+        ],
+        "file": "pages/judge-visible-v2/page.md",
+        "slug": "judge-visible-v2",
+        "title": "START HERE \u2014 judge-visible campaign v2"
+      },
       {
         "children": [],
         "file": "pages/overview/page.md",
@@ -90,5 +212,5 @@
     "paper-D5Ijcnz1L9"
   ],
   "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",
-  "updated_at": "2026-07-23T00:00:00+00:00"
+  "updated_at": "2026-07-23T13:04:57.825351+00:00"
 }

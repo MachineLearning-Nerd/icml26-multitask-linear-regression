@@ -1,0 +1,6 @@
+{
+  "control": "non-robust data pooling under radius-8 contaminated tasks",
+  "expected_failure_observed": true,
+  "max_normalized_inlier_error": 19.814100577446524,
+  "passed_as_paper_claim": false
+}

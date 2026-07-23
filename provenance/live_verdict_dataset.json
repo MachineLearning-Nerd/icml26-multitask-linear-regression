@@ -1,15 +1,15 @@
 {
   "dataset": "ICML-2026-agent-repro/verdicts",
-  "dataset_revision": "2a3cad02b2d0111598a77e417e2737e99b956fbb",
+  "dataset_revision": "23dc28b203ddff73236b5a5a131ab0a23a607929",
   "downloaded_file": "verdicts.json",
-  "downloaded_file_bytes": 10805030,
-  "downloaded_file_sha256": "dac0561cd581d5d0f5e6acd0dfaf7eb950c003839b4a9b92fbff895cf206742a",
+  "downloaded_file_bytes": 11109496,
+  "downloaded_file_sha256": "6d46ce9fd31704fb893f180fea5a5460e5d6b1c946079db2228b3afb732fb290",
   "filter": {
     "field": "space_id",
     "match_count": 1,
     "value": "DineshAI/D5Ijcnz1L9"
   },
   "filtered_record_file": "live_verdict_filtered.json",
-  "filtered_record_sha256": "eea9735a27556a11f1ba98ba06e9e990d6e6f74bb14120ab7ee4c94071411222",
-  "last_modified": "2026-07-23T09:29:50Z"
+  "filtered_record_sha256": "c404fad6d808278f126bf96c3b15bf9f50dcbfb0ba8c1312f579070eaaa3121f",
+  "last_modified": "2026-07-23T13:16:58+00:00"
 }

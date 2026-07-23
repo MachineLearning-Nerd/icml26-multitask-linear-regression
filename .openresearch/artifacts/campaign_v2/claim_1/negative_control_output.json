@@ -1,0 +1,6 @@
+{
+  "control": "incorrectly require d/(mn) transfer rate for arbitrary outliers",
+  "expected_failure_observed": true,
+  "max_normalized_error": 2877.104665233652,
+  "passed_as_paper_claim": false
+}

@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "B": 1.0,
+      "case": "shared_rank_deficient",
+      "expected_B": 1.0,
+      "rho_min": 0.0
+    },
+    {
+      "B": 1.0000000000000004,
+      "case": "severe_eigendecay",
+      "expected_B": 1.0,
+      "prior_inverse_rho_squared": 1e+16,
+      "rho_min": 1e-08
+    },
+    {
+      "B": 2.6666666666666665,
+      "case": "paper_zero_task_example",
+      "expected_B": 2.6666666666666665,
+      "rho_min": 0.0
+    }
+  ],
+  "checks": {
+    "decaying_finite_B": true,
+    "negative_disjoint_support_is_infinite": true,
+    "paper_example_exact_B": true,
+    "rank_deficient_finite_B": true
+  },
+  "claim": 3,
+  "runtime_s": 0.017758083005901426,
+  "verdict": "VERIFIED"
+}
