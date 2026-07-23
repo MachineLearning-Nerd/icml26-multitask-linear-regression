@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "claim6_implementation_hash_matches": true,
+    "claim6_raw_admm_objective": true,
+    "claim6_raw_degree_one": true,
+    "claim6_raw_prediction_identity": true,
+    "claim6_raw_scipy_objective": true,
+    "claim6_squared_negative_degree_two": true,
+    "claim6_squared_negative_gap": true,
+    "claim_is_verified": true,
+    "contract_claim_id_matches": true,
+    "fixed_command_matches": true,
+    "negative_control_failed_as_expected": true,
+    "paper_hash_matches": true,
+    "reported_checks_all_true": true,
+    "required_claim_files_present": true,
+    "verdict_vocabulary_valid": true,
+    "verifier_claim_id_matches": true
+  },
+  "passed": true
+}

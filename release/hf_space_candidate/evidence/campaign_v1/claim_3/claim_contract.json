@@ -1,0 +1,35 @@
+{
+  "allowed_verdicts": [
+    "VERIFIED",
+    "FALSIFIED",
+    "BLOCKED"
+  ],
+  "claim_id": 3,
+  "direct_target": "one-sided balancedness without an eigenvalue lower bound",
+  "fixed_command": "uv run --frozen python repro/src/verify_mtr.py",
+  "paper": {
+    "anchors": {
+      "algorithm_1": "#alg1",
+      "assumption_1": "#Thmassumption1",
+      "glm_assumption": "#Thmassumption2",
+      "task_relatedness": "#Thmdefinition1",
+      "theorem_2": "#Thmtheorem2",
+      "theorem_3": "#Thmtheorem3",
+      "theorem_4": "#Thmtheorem4"
+    },
+    "arxiv": "2605.17126",
+    "bytes": 1418944,
+    "retrieved_at": "2026-07-23T09:32:00Z",
+    "sha256": "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33",
+    "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+    "url": "https://ar5iv.labs.arxiv.org/html/2605.17126"
+  },
+  "pass_conditions": [
+    "finite exact B for rank-deficient example",
+    "finite exact B for zero-task paper example",
+    "finite exact B under severe eigendecay",
+    "rho equals zero or tends to zero",
+    "disjoint-support negative control returns B=infinity"
+  ],
+  "verdict_if_all_pass": "VERIFIED"
+}

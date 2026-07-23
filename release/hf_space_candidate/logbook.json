@@ -1,0 +1,94 @@
+{
+  "agent_view_tokens": 1672,
+  "emoji": "\ud83c\udfaf",
+  "paper": null,
+  "revision": "held-out-campaign-candidate-v1",
+  "root": {
+    "children": [
+      {
+        "children": [],
+        "file": "pages/overview/page.md",
+        "slug": "overview",
+        "title": "Overview"
+      },
+      {
+        "children": [],
+        "file": "pages/claims/page.md",
+        "slug": "claims",
+        "title": "Claims"
+      },
+      {
+        "children": [],
+        "file": "pages/evidence/page.md",
+        "slug": "evidence",
+        "title": "Evidence"
+      },
+      {
+        "children": [],
+        "file": "pages/verification-run/page.md",
+        "slug": "verification-run",
+        "title": "Verification run"
+      },
+      {
+        "children": [],
+        "file": "pages/conclusion/page.md",
+        "slug": "conclusion",
+        "title": "Conclusion"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "file": "pages/campaign-claim-1/page.md",
+            "slug": "campaign-claim-1",
+            "title": "Campaign Claim 1"
+          },
+          {
+            "children": [],
+            "file": "pages/campaign-claim-2/page.md",
+            "slug": "campaign-claim-2",
+            "title": "Campaign Claim 2"
+          },
+          {
+            "children": [],
+            "file": "pages/campaign-claim-3/page.md",
+            "slug": "campaign-claim-3",
+            "title": "Campaign Claim 3"
+          },
+          {
+            "children": [],
+            "file": "pages/campaign-claim-4/page.md",
+            "slug": "campaign-claim-4",
+            "title": "Campaign Claim 4"
+          },
+          {
+            "children": [],
+            "file": "pages/campaign-claim-5/page.md",
+            "slug": "campaign-claim-5",
+            "title": "Campaign Claim 5"
+          },
+          {
+            "children": [],
+            "file": "pages/campaign-claim-6/page.md",
+            "slug": "campaign-claim-6",
+            "title": "Campaign Claim 6"
+          }
+        ],
+        "file": "pages/held-out-campaign/page.md",
+        "slug": "held-out-campaign",
+        "title": "Held-out campaign"
+      }
+    ],
+    "file": "pages/index.md",
+    "slug": "index",
+    "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds"
+  },
+  "schema_version": 1,
+  "space_id": "DineshAI/D5Ijcnz1L9",
+  "tags": [
+    "icml2026-repro",
+    "paper-D5Ijcnz1L9"
+  ],
+  "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",
+  "updated_at": "2026-07-23T00:00:00+00:00"
+}

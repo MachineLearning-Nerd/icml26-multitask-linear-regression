@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "comparability_all_directions": true,
+    "nu_infinite_fallback_covered": true,
+    "projection_inside_ball": true,
+    "projection_nonincrease": true,
+    "underestimated_nu_control_violates": true
+  },
+  "claim": 4,
+  "max_fallback_normalized_gap": 0.5340931211125345,
+  "max_risk_ratio_over_nu": 1.0,
+  "runtime_s": 0.2440954580088146,
+  "verdict": "VERIFIED"
+}

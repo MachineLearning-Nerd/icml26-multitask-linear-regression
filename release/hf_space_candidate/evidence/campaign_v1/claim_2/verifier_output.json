@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "all_normalized_inlier_errors_le_1": true,
+    "m_slope_ci_in_target": true,
+    "n_slope_ci_in_target": true,
+    "no_oracle_inputs": true,
+    "pooling_negative_control_fails": true,
+    "solvers_converged": true
+  },
+  "claim": 2,
+  "instances": 480,
+  "m_slope": -1.007176456853395,
+  "m_slope_95ci": [
+    -1.0641963217073143,
+    -0.9423121764787508
+  ],
+  "max_normalized_inlier_error": 0.24658728970864324,
+  "n_slope": -1.000000000000001,
+  "n_slope_95ci": [
+    -1.0454770918046952,
+    -0.9509086643888384
+  ],
+  "runtime_s": 1.3129427920212038,
+  "verdict": "VERIFIED"
+}

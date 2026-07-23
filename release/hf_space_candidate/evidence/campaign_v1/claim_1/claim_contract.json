@@ -1,0 +1,119 @@
+{
+  "allowed_verdicts": [
+    "VERIFIED",
+    "FALSIFIED",
+    "BLOCKED"
+  ],
+  "assumptions": [
+    "balanced n_j=n",
+    "operator norm Sigma_j <= 1",
+    "(epsilon,delta)-related parameters",
+    "Gaussian 1-sub-Gaussian noise",
+    "lambda=q sqrt(d zeta/n), fixed q=2.0"
+  ],
+  "claim_id": 1,
+  "direct_target": "Theorem 2 universal in-sample safety",
+  "fixed_command": "uv run --frozen python repro/src/verify_mtr.py",
+  "paper": {
+    "anchors": {
+      "algorithm_1": "#alg1",
+      "assumption_1": "#Thmassumption1",
+      "glm_assumption": "#Thmassumption2",
+      "task_relatedness": "#Thmdefinition1",
+      "theorem_2": "#Thmtheorem2",
+      "theorem_3": "#Thmtheorem3",
+      "theorem_4": "#Thmtheorem4"
+    },
+    "arxiv": "2605.17126",
+    "bytes": 1418944,
+    "retrieved_at": "2026-07-23T09:32:00Z",
+    "sha256": "c36d3ae1cfd7ce7a1125083361b632ff3f167bdd641b8f3746594707905e9d33",
+    "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+    "url": "https://ar5iv.labs.arxiv.org/html/2605.17126"
+  },
+  "pass_conditions": [
+    "all exact-objective solvers converge",
+    "every held-out normalized task error <= 1.25",
+    "mean-risk n slope upper 95% CI < -0.55",
+    "negative transfer-for-all-tasks control fails"
+  ],
+  "quantifiers_instantiated": {
+    "calibration_seeds_excluded": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "n": [
+      200,
+      800
+    ],
+    "seeds": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "spectra": [
+      "full rank",
+      "rank deficient",
+      "decaying",
+      "B=8",
+      "B=infinity"
+    ],
+    "tasks": "all tasks, including outliers"
+  },
+  "verdict_if_all_pass": "VERIFIED"
+}

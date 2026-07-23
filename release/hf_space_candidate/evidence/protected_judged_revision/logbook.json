@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",
+  "emoji": "🎯",
+  "space_id": "DineshAI/D5Ijcnz1L9",
+  "paper": null,
+  "tags": [
+    "icml2026-repro",
+    "paper-D5Ijcnz1L9"
+  ],
+  "updated_at": "2026-07-22T12:51:54+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "overview",
+        "title": "Overview",
+        "file": "pages/overview/page.md",
+        "children": []
+      },
+      {
+        "slug": "claims",
+        "title": "Claims",
+        "file": "pages/claims/page.md",
+        "children": []
+      },
+      {
+        "slug": "evidence",
+        "title": "Evidence",
+        "file": "pages/evidence/page.md",
+        "children": []
+      },
+      {
+        "slug": "verification-run",
+        "title": "Verification run",
+        "file": "pages/verification-run/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 1672,
+  "revision": "1784724714773776298"
+}
