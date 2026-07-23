@@ -24,7 +24,7 @@ import mtr
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
+ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v2"
 KAPPA = 0.05
 # The source requires q >= a sufficiently large universal constant. These
 # fixed values are encoded in code (never tuned through the run command).
@@ -232,20 +232,24 @@ def contract(claim: int) -> dict[str, Any]:
             "verdict_if_all_pass": "VERIFIED",
             "direct_target": "Theorem 2 inlier transfer/adaptivity rate",
             "assumptions": [
-                "B=1 <= min(1/epsilon,m)",
+                "B in {1,2,4} <= min(1/epsilon,m)",
                 "same fixed q without epsilon,delta,S inputs",
-                "Gaussian sequence exactly equivalent to orthogonal fixed design",
+                "diagonal Gaussian sequence exactly equivalent to orthogonal fixed design",
             ],
             "quantifiers_instantiated": {
                 "m": [10, 20, 40, 80],
                 "n": [100, 200, 400, 800],
                 "epsilon": [0.0, 0.05, 0.1, 0.2],
+                "B": [1.0, 2.0, 4.0],
+                "delta_over_rate_knee": [0.0, 0.5, 1.0, 2.0],
                 "seeds": list(SEEDS),
             },
             "pass_conditions": [
                 "m slope 95% CI lies inside [-1.35,-0.55]",
                 "n slope 95% CI lies inside [-1.35,-0.55]",
                 "all normalized inlier errors <= 1.0",
+                "full displayed B/delta/epsilon rate is instantiated directly",
+                "every full-rate case satisfies B <= min(1/epsilon,m)",
                 "oracle inputs are absent",
                 "non-robust pooling negative control fails",
             ],
@@ -495,14 +499,19 @@ def run_claim2() -> dict[str, Any]:
 
 The exact orthogonal-design Gaussian sequence equivalent is solved in common
 prediction geometry with the unsquared Algorithm 1 penalty. Separate sweeps vary
-`m`, `n`, and `epsilon`; the algorithm always receives only the observations and
-the same formula for lambda with fixed `q=2.0`. The inlier set is used only after fitting. We fit
-log-log exponents and bootstrap seed-level 95% confidence intervals.
+`m`, `n`, and `epsilon`. A second held-out factorial uses the exact diagonal
+Algorithm 1 solver and varies `B in {1,2,4}`, `epsilon in {0.05,0.1,0.2}`, and
+`delta` below, at, and above the heterogeneity-rate knee. Every row records all
+three terms in `[Bd/(mn)+min(B delta^2,q^2 d/n)+q^2 B^2 epsilon^2 d/n] zeta`.
+The algorithm always receives only observations, dimensions, and the same
+formula for lambda with fixed `q=2.0`; the inlier set is used only after fitting.
+We fit log-log exponents and bootstrap seed-level 95% confidence intervals.
 """,
         """The displayed theorem has hidden constants, so normalized thresholds
-are conservative and preregistered. The study directly exercises its variables,
-but remains a finite statistical verification rather than a machine-checked
-proof of the theorem.""",
+are conservative and preregistered. The full-rate factorial uses scalar diagonal
+covariance multiples, which isolates B cleanly but is not the most general
+noncommuting covariance family. The study remains a finite statistical
+verification rather than a machine-checked proof of the theorem.""",
     )
     rows: list[dict[str, Any]] = []
     pooling_negative: list[dict[str, float]] = []
@@ -530,10 +539,13 @@ proof of the theorem.""",
             (solved.theta_z[:n_in] - instance["truth_z"][:n_in]) ** 2,
             axis=1,
         )
+        transfer_component = d / (m * n)
+        heterogeneity_component = min(delta**2, Q_LINEAR**2 * d / n)
+        contamination_component = Q_LINEAR**2 * epsilon**2 * d / n
         bound = (
-            d / (m * n)
-            + min(delta**2, Q_LINEAR**2 * d / n)
-            + Q_LINEAR**2 * epsilon**2 * d / n
+            transfer_component
+            + heterogeneity_component
+            + contamination_component
         ) * zeta(m)
         pooled = np.mean(instance["sufficient_z"], axis=0)
         pooled_error = float(
@@ -570,15 +582,101 @@ proof of the theorem.""",
                 "epsilon": epsilon,
                 "delta": delta,
                 "B": 1.0,
+                "delta_over_rate_knee": None,
+                "B_condition_holds": True,
                 "lambda": lam,
                 "oracle_inputs_used": False,
                 "converged": solved.converged,
                 "gradient_norm": solved.gradient_norm,
+                "transfer_component": transfer_component,
+                "heterogeneity_component": heterogeneity_component,
+                "contamination_component": contamination_component,
+                "displayed_transfer_rate": bound,
                 "mean_inlier_mse": float(np.mean(errors)),
                 "max_inlier_mse": float(np.max(errors)),
                 "normalized_mean": float(np.mean(errors) / bound),
                 "normalized_max": float(np.max(errors) / bound),
                 "pooled_mean_inlier_mse": pooled_error,
+            }
+        )
+
+    def one_full_rate(
+        B: float,
+        delta_multiplier: float,
+        epsilon: float,
+        seed: int,
+    ) -> None:
+        m, n, d = 60, 400, 24
+        n_out = int(round(m * epsilon))
+        n_in = m - n_out
+        rate_knee = math.sqrt(Q_LINEAR**2 * d / (B * n))
+        delta = delta_multiplier * rate_knee
+        variances = np.ones((m, d), dtype=float)
+        variances[n_in:] *= B
+        truth, sufficient, inliers = _make_diagonal_instance(
+            seed=60_000 + seed + int(1_000 * B + 100 * delta_multiplier + 10 * epsilon),
+            variances=variances,
+            n_inliers=n_in,
+            n=n,
+            delta=delta,
+        )
+        exact_B = mtr.exact_balancedness(variances, inliers)
+        lam = Q_LINEAR * math.sqrt(d * zeta(m) / n)
+        solved = mtr.solve_linear_diagonal_admm(sufficient, variances, lam)
+        errors = mtr.prediction_mse_diagonal(
+            solved.theta[:n_in],
+            truth[:n_in],
+            variances[:n_in],
+        )
+        transfer_component = exact_B * d / (m * n)
+        heterogeneity_component = min(
+            exact_B * delta**2,
+            Q_LINEAR**2 * d / n,
+        )
+        contamination_component = (
+            Q_LINEAR**2 * exact_B**2 * epsilon**2 * d / n
+        )
+        bound = (
+            transfer_component
+            + heterogeneity_component
+            + contamination_component
+        ) * zeta(m)
+        pooled = np.mean(sufficient, axis=0)
+        pooled_errors = mtr.prediction_mse_diagonal(
+            np.broadcast_to(pooled, truth[:n_in].shape),
+            truth[:n_in],
+            variances[:n_in],
+        )
+        rows.append(
+            {
+                "sweep": "full_rate",
+                "value": B,
+                "seed": seed,
+                "m": m,
+                "n": n,
+                "d": d,
+                "epsilon": epsilon,
+                "delta": delta,
+                "B": exact_B,
+                "delta_over_rate_knee": delta_multiplier,
+                "B_condition_holds": exact_B
+                <= min(1.0 / epsilon, float(m)),
+                "lambda": lam,
+                "oracle_inputs_used": False,
+                "converged": solved.converged,
+                "gradient_norm": max(
+                    solved.primal_residual,
+                    solved.dual_residual,
+                ),
+                "transfer_component": transfer_component,
+                "heterogeneity_component": heterogeneity_component,
+                "contamination_component": contamination_component,
+                "displayed_transfer_rate": bound,
+                "mean_inlier_mse": float(np.mean(errors)),
+                "max_inlier_mse": float(np.max(errors)),
+                "normalized_mean": float(np.mean(errors) / bound),
+                "normalized_max": float(np.max(errors) / bound),
+                "pooled_mean_inlier_mse": float(np.mean(pooled_errors)),
             }
         )
 
@@ -591,9 +689,15 @@ proof of the theorem.""",
     for epsilon in (0.0, 0.05, 0.1, 0.2):
         for seed in SEEDS:
             one("epsilon", epsilon, seed, 60, 400, epsilon)
+    for B in (1.0, 2.0, 4.0):
+        for delta_multiplier in (0.0, 0.5, 1.0, 2.0):
+            for epsilon in (0.05, 0.1, 0.2):
+                for seed in SEEDS:
+                    one_full_rate(B, delta_multiplier, epsilon, seed)
     write_csv(directory / "raw_results.csv", rows)
     m_rows = [row for row in rows if row["sweep"] == "m"]
     n_rows = [row for row in rows if row["sweep"] == "n"]
+    full_rate_rows = [row for row in rows if row["sweep"] == "full_rate"]
     m_point, m_low, m_high = bootstrap_slope_ci(
         m_rows, x_key="m", y_key="mean_inlier_mse"
     )
@@ -608,6 +712,22 @@ proof of the theorem.""",
             row["normalized_max"] for row in rows
         )
         <= 1.0,
+        "full_rate_factorial_complete": len(full_rate_rows) == 1_440
+        and {row["B"] for row in full_rate_rows} == {1.0, 2.0, 4.0}
+        and {row["delta_over_rate_knee"] for row in full_rate_rows}
+        == {0.0, 0.5, 1.0, 2.0}
+        and {row["epsilon"] for row in full_rate_rows}
+        == {0.05, 0.1, 0.2},
+        "full_rate_B_condition_holds": all(
+            row["B_condition_holds"] for row in full_rate_rows
+        ),
+        "full_rate_components_positive": all(
+            row["transfer_component"] > 0
+            and row["heterogeneity_component"] >= 0
+            and row["contamination_component"] > 0
+            and row["displayed_transfer_rate"] > 0
+            for row in full_rate_rows
+        ),
         "no_oracle_inputs": not any(row["oracle_inputs_used"] for row in rows),
         "pooling_negative_control_fails": max(
             row["normalized_error"] for row in pooling_negative
@@ -635,6 +755,10 @@ proof of the theorem.""",
         "max_normalized_inlier_error": max(
             row["normalized_max"] for row in rows
         ),
+        "full_rate_max_normalized_inlier_error": max(
+            row["normalized_max"] for row in full_rate_rows
+        ),
+        "full_rate_instances": len(full_rate_rows),
         "instances": len(rows),
         "runtime_s": time.perf_counter() - started,
     }
@@ -1190,7 +1314,7 @@ def write_eval(result: dict[str, Any]) -> None:
 
 {checks}
 
-Runtime: `{result['runtime_s']:.3f} s` on local CPU.
+Runtime: `{result['runtime_s']:.3f} s` on CPU.
 
 Machine-readable details: `verifier_output.json`; raw evidence and the independent
 and negative-control outputs are adjacent. The verdict is one of the three

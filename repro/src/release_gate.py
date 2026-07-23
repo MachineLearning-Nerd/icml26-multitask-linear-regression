@@ -1,6 +1,7 @@
 """Fail-closed validation of report, evidence, and additive Space candidate."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -9,11 +10,25 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
+ARTIFACTS = ROOT / ".openresearch" / "artifacts" / "campaign_v2"
 CANDIDATE = ROOT / "release" / "hf_space_candidate"
 RELEASE = ROOT / "release"
 PROTECTED_MANIFEST = ROOT / "provenance" / "protected_space_manifest.json"
+PUBLISHED_MANIFEST = RELEASE / "published_space_841c71_manifest.json"
 FIXED_COMMAND = "uv run --frozen python repro/src/verify_mtr.py"
+BASE_REVISION = "841c71e9cae14bcef83c6ec1451e1e5f95443796"
+SOURCE_FILES = (
+    "repro/src/mtr.py",
+    "repro/src/campaign.py",
+    "repro/src/independent_check.py",
+    "repro/src/build_report.py",
+    "repro/src/prepare_release.py",
+    "repro/src/release_gate.py",
+    "repro/src/verify_mtr.py",
+    "pyproject.toml",
+    "uv.lock",
+    ".python-version",
+)
 
 
 def read_json(path: Path) -> Any:
@@ -35,6 +50,11 @@ def flatten(node: dict[str, Any]) -> list[dict[str, Any]]:
         for child in node.get("children", [])
         for descendant in flatten(child)
     ]
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
 
 
 def main() -> int:
@@ -94,6 +114,23 @@ def main() -> int:
             "notebook_present",
             (ROOT / "notebooks" / "multitask_regression_reproduction.py").is_file(),
         )
+        claim2_rows = read_csv(ARTIFACTS / "claim_2" / "raw_results.csv")
+        full_rate_rows = [
+            row for row in claim2_rows if row["sweep"] == "full_rate"
+        ]
+        require("claim2_v2_total_instances", len(claim2_rows) == 1_920)
+        require("claim2_v2_full_rate_instances", len(full_rate_rows) == 1_440)
+        require(
+            "claim2_v2_full_factorial_visible",
+            {float(row["B"]) for row in full_rate_rows} == {1.0, 2.0, 4.0}
+            and {
+                float(row["delta_over_rate_knee"])
+                for row in full_rate_rows
+            }
+            == {0.0, 0.5, 1.0, 2.0}
+            and {float(row["epsilon"]) for row in full_rate_rows}
+            == {0.05, 0.1, 0.2},
+        )
 
         protected = read_json(PROTECTED_MANIFEST)
         old = {item["path"]: item for item in protected["files"]}
@@ -131,6 +168,27 @@ def main() -> int:
             == old["logbook.json"]["sha256"],
         )
 
+        published_manifest = read_json(PUBLISHED_MANIFEST)
+        require(
+            "published_base_revision_matches",
+            published_manifest["revision"] == BASE_REVISION,
+        )
+        published = {
+            item["path"]: item for item in published_manifest["files"]
+        }
+        require("published_base_has_89_files", len(published) == 89)
+        require(
+            "published_89_file_set_is_subset",
+            set(published).issubset(candidate_paths),
+        )
+        for relative, metadata in published.items():
+            if relative == "logbook.json":
+                continue
+            require(
+                f"published_hash_preserved:{relative}",
+                sha256(CANDIDATE / relative) == metadata["sha256"],
+            )
+
         manifest = read_json(CANDIDATE / "logbook.json")
         nodes = flatten(manifest["root"])
         require(
@@ -143,12 +201,75 @@ def main() -> int:
                 {f"campaign-claim-{claim}" for claim in range(1, 7)}
             ),
         )
+        require(
+            "v2_campaign_is_first",
+            manifest["root"]["children"][0]["slug"] == "judge-visible-v2",
+        )
+        v2_slugs = {
+            "judge-visible-v2",
+            "v2-implementation",
+            "v2-run-output",
+            *{f"v2-claim-{claim}" for claim in range(1, 7)},
+        }
+        require(
+            "v2_pages_reachable",
+            {node["slug"] for node in nodes}.issuperset(v2_slugs),
+        )
+        for claim in range(1, 7):
+            page = (
+                CANDIDATE / "pages" / f"v2-claim-{claim}" / "page.md"
+            ).read_text(encoding="utf-8")
+            require(
+                f"v2_claim_{claim}_embeds_contract",
+                "## Machine contract" in page
+                and "## Verifier output" in page
+                and "## Independent checker output" in page
+                and "## Negative control" in page
+                and "## Detailed raw evidence" in page
+                and "## Complete evidence file manifest" in page,
+            )
+        claim2_page = (
+            CANDIDATE / "pages" / "v2-claim-2" / "page.md"
+        ).read_text(encoding="utf-8")
+        require(
+            "v2_claim2_displays_complete_rate",
+            "B d/(m n)" in claim2_page
+            and "B^2 epsilon^2" in claim2_page
+            and "Full-rate held-out aggregation" in claim2_page,
+        )
+        source_manifest = read_json(
+            CANDIDATE / "source" / "campaign_v2" / "manifest.json"
+        )
+        require(
+            "all_consequential_sources_in_space",
+            {item["path"] for item in source_manifest} == set(SOURCE_FILES),
+        )
+        for item in source_manifest:
+            repo_source = ROOT / item["path"]
+            space_source = CANDIDATE / item["space_path"]
+            page = (
+                CANDIDATE / "pages" / item["page_slug"] / "page.md"
+            ).read_text(encoding="utf-8")
+            require(
+                f"source_hash_matches:{item['path']}",
+                sha256(repo_source)
+                == sha256(space_source)
+                == item["sha256"],
+            )
+            require(
+                f"source_embedded_in_page:{item['path']}",
+                repo_source.read_text(encoding="utf-8").rstrip() in page,
+            )
 
         upload_manifest = read_json(RELEASE / "hf_upload_manifest.json")
         allowlist = (
             RELEASE / "hf_upload_allowlist.txt"
         ).read_text(encoding="utf-8").splitlines()
         require("upload_allowlist_nonempty", len(allowlist) > 0)
+        require(
+            "upload_targets_published_revision",
+            upload_manifest["base_revision"] == BASE_REVISION,
+        )
         require(
             "upload_manifest_matches_allowlist",
             [item["path"] for item in upload_manifest["paths"]] == allowlist,
@@ -197,7 +318,7 @@ def main() -> int:
             "candidate_file_count": len(candidate_paths),
             "upload_text_path_count": len(allowlist),
             "space_id": "DineshAI/D5Ijcnz1L9",
-            "base_revision": "d1b760f8924ad96e1cdebe531b9cd89ceadbc8fb",
+            "base_revision": BASE_REVISION,
             "publication_performed": False,
         }
         (RELEASE / "release_gate_output.json").write_text(

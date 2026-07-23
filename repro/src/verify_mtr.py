@@ -10,7 +10,7 @@ import campaign
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
+ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts" / "campaign_v2"
 
 
 def main() -> int:

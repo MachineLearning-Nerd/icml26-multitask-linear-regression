@@ -1,4 +1,4 @@
-"""Build the self-contained visual report from campaign_v1 raw evidence."""
+"""Build the self-contained visual report from campaign_v2 raw evidence."""
 from __future__ import annotations
 
 import csv
@@ -14,7 +14,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS = ROOT / ".openresearch" / "artifacts" / "campaign_v1"
+ARTIFACTS = ROOT / ".openresearch" / "artifacts" / "campaign_v2"
 REPORT_DIR = ROOT / "reports" / "claim-by-claim-reproduction"
 IMAGES = REPORT_DIR / "images"
 BRANCH_BASE = (
@@ -259,6 +259,8 @@ def figure_glm_objective() -> None:
 
 
 def report_markdown() -> str:
+    summary = read_json(ARTIFACTS / "summary.json")
+    environment = read_json(ARTIFACTS / "environment.json")
     c1 = read_json(ARTIFACTS / "claim_1" / "verifier_output.json")
     c2 = read_json(ARTIFACTS / "claim_2" / "verifier_output.json")
     c4 = read_json(ARTIFACTS / "claim_4" / "verifier_output.json")
@@ -268,20 +270,22 @@ def report_markdown() -> str:
 
 ![Held-out transfer scaling](images/headline-transfer-scaling.png)
 
-*Strongest result: on 480 held-out linear instances, the observed task and
-sample exponents are `{c2['m_slope']:.3f}` and `{c2['n_slope']:.3f}`, closely
-tracking the paper's inverse-rate terms. Error bars are seed-level 95% CIs.*
+*Strongest result: Claim 2 now contains `{c2['instances']}` held-out instances,
+including `{c2['full_rate_instances']}` direct B/delta/epsilon factorial cases.
+The observed task and sample exponents are `{c2['m_slope']:.3f}` and
+`{c2['n_slope']:.3f}`. Error bars are seed-level 95% CIs.*
 
 ## The question
 
 Can related regression tasks share statistical strength without assuming every
 covariance matrix has a positive minimum eigenvalue—and without sacrificing an
 outlier task? The paper answers with a joint convex estimator that penalizes
-prediction disagreement, not raw parameter distance. The prior judged artifact
-received **4/12** because its dimensions were toy-sized, it squared the stated
-seminorm, and several checks were proxies. This campaign replaces those checks
-with source-anchored contracts and held-out evidence. It does **not** claim a new
-judge score; the live judge has not evaluated this revision.
+prediction disagreement, not raw parameter distance. Space revision
+`841c71e9...` received six TOY verdicts (**6/12**) because the judge could see
+the held-out summaries but not their implementation or detailed output. This v2
+campaign embeds all consequential source code, contracts, outputs, independent
+checks, and negative controls in the visible logbook tree. It does **not** claim
+a new score; the live judge has not evaluated v2.
 
 ## What was implemented
 
@@ -309,7 +313,7 @@ Contracts preserve the theorem anchors, assumptions, and quantifiers under
 | Claim | Contract-tested evidence | Observed | Assessment |
 |---|---|---:|---|
 | 1 — universal safety | 320 held-out instances, 4 covariance regimes, every task | worst normalized MSE `{c1['max_normalized_safety']:.3f}`; n slope `{c1['n_slope']:.3f}` | **VERIFIED** under finite contract |
-| 2 — adaptive transfer | 480 held-out m/n/epsilon sweeps, no oracle inputs | m slope `{c2['m_slope']:.3f}`; n slope `{c2['n_slope']:.3f}`; worst normalized `{c2['max_normalized_inlier_error']:.3f}` | **VERIFIED** |
+| 2 — adaptive transfer | `{c2['instances']}` held-out cases: m/n scaling plus B/delta/epsilon factorial, no oracle inputs | m slope `{c2['m_slope']:.3f}`; n slope `{c2['n_slope']:.3f}`; worst normalized `{c2['max_normalized_inlier_error']:.3f}` | **VERIFIED** |
 | 3 — balancedness | exact generalized eigenvalues at rank deficiency, k^-4 decay, zero tasks | finite B = 1, 1, 8/3 while rho is 0 or 1e-8 | **VERIFIED** |
 | 4 — population risk | worst PSD direction, 100 projections, missing-support fallback | max ratio/nu `{c4['max_risk_ratio_over_nu']:.3f}`; fallback `{c4['max_fallback_normalized_gap']:.3f}` | **VERIFIED** |
 | 5 — GLM extension | 36 factorial + 18 scaling joint-logistic fits | joint m slope `{c5['m_slope']:.3f}` vs ITL `{c5['itl_m_slope']:.3f}` | **VERIFIED** |
@@ -343,7 +347,11 @@ The transfer solver sees observations, dimensions, and sample counts only. It
 never receives epsilon, delta, or the inlier set. The m exponent's held-out 95%
 CI is `[{c2['m_slope_95ci'][0]:.3f}, {c2['m_slope_95ci'][1]:.3f}]`; the n
 interval is `[{c2['n_slope_95ci'][0]:.3f}, {c2['n_slope_95ci'][1]:.3f}]`.
-An aligned-outlier negative control shows why ordinary pooling is not robust.
+The additional `{c2['full_rate_instances']}`-case factorial directly varies
+`B in {{1,2,4}}`, epsilon, and delta below and above the heterogeneity-rate
+knee; its worst error divided by the complete displayed rate is
+`{c2['full_rate_max_normalized_inlier_error']:.3f}`. An aligned-outlier negative
+control shows why ordinary pooling is not robust.
 
 ![Population comparability and fallback](images/population-comparability-fallback.png)
 
@@ -373,6 +381,8 @@ squared penalty has a visible positive gap.
 | [faithful solver]({BRANCH_BASE}orx/faithful-seminorm-solver-and-direct-claim-contra) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
 | [theory-sized q]({BRANCH_BASE}orx/theory-sized-q-and-adversarial-pooling-control) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
 | [held-out winner]({BRANCH_BASE}orx/held-out-constants-and-analytic-negative-control) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
+| [durable v1 release]({BRANCH_BASE}orx/durable-evidence-and-publication-artifacts) | report, notebook, protected Space subset | released; judge assigned six TOY verdicts because code was not visible |
+| [judge-visible v2]({BRANCH_BASE}orx/judge-visible-implementation-and-full-transfer-r) | embed full code/output and add full-rate Claim 2 factorial | this cumulative run |
 
 Every experiment used the exact command:
 
@@ -380,9 +390,9 @@ Every experiment used the exact command:
 uv run --frozen python repro/src/verify_mtr.py
 ```
 
-The winning formal run completed on local CPU in 55 seconds including clone and
-locked-environment setup; the measured campaign itself took 6.22 seconds.
-No GPU or paid Hugging Face compute was used, so compute cost was $0.
+The measured v2 campaign took `{summary['runtime_s']:.2f}` seconds on
+`{environment['platform']}` with `{environment['cpu_count']}` logical CPUs.
+The formal run uses Hugging Face `cpu-upgrade`; no GPU is used.
 
 ## Limitations
 
@@ -395,8 +405,10 @@ No GPU or paid Hugging Face compute was used, so compute cost was $0.
   and cross-checks the solved submodel with independent optimization.
 - Claim 1's 1.25 constant was fixed after calibration on seeds 0–19 and then
   evaluated only on disjoint seeds 20–59. The calibration history is retained.
-- This report records local evidence only. A score change would require an
-  explicitly approved Space publication and a later live-judge verdict.
+- The B sweep uses scalar diagonal covariance multiples, which isolates the
+  balancedness factor but does not cover arbitrary noncommuting covariances.
+- The live score remains 6/12 until an explicitly approved v2 Space publication
+  receives a later judge verdict.
 
 ## Reproduce or audit
 
