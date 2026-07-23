@@ -17,6 +17,7 @@ CANDIDATE = ROOT / "release" / "hf_space_candidate"
 PROTECTED_MANIFEST = ROOT / "provenance" / "protected_space_manifest.json"
 PUBLISHED_MANIFEST = ROOT / "release" / "hf_candidate_manifest.json"
 RELEASE = ROOT / "release"
+FORMAL_HF_RECEIPT = ROOT / "provenance" / "formal_hf_run_v2.json"
 BASE_REVISION = "841c71e9cae14bcef83c6ec1451e1e5f95443796"
 SOURCE_FILES = (
     Path("repro/src/mtr.py"),
@@ -29,6 +30,7 @@ SOURCE_FILES = (
     Path("pyproject.toml"),
     Path("uv.lock"),
     Path(".python-version"),
+    Path("provenance/formal_hf_run_v2.json"),
 )
 
 
@@ -84,6 +86,10 @@ def sync_evidence() -> None:
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+
+    if not FORMAL_HF_RECEIPT.is_file():
+        raise FileNotFoundError(FORMAL_HF_RECEIPT)
+    shutil.copy2(FORMAL_HF_RECEIPT, destination / "formal_hf_run_receipt.json")
 
 
 def sync_sources() -> list[dict[str, Any]]:
@@ -315,6 +321,7 @@ proof of the paper's universally quantified theorem.
 
 def summary_page() -> str:
     summary = read_json(ARTIFACTS / "summary.json")
+    formal_run = read_json(FORMAL_HF_RECEIPT)
     rows = "\n".join(
         f"| {result['claim']} | **{result['verdict']}** | "
         f"[visible evidence](#/v2-claim-{result['claim']}) |"
@@ -332,6 +339,11 @@ The full implementation is embedded under
 [Implementation and environment](#/v2-implementation), and every claim page
 contains its contract, exact output, independent checker, negative control,
 method, limitations, and raw-data aggregation.
+
+The formal scientific run completed on Hugging Face `cpu-upgrade` as
+[`{formal_run['orx_run_id']}`]({formal_run['hf_job_url']}) at Git commit
+`{formal_run['git_sha']}`. Its complete immutable receipt, including the
+ORX-log SHA-256, is embedded on the [machine-output page](#/v2-run-output).
 
 | Claim | Local finite-contract verdict | Visible details |
 |---:|---|---|
@@ -352,6 +364,7 @@ uv run --frozen python repro/src/verify_mtr.py
 - [complete machine summary](../../evidence/campaign_v2/summary.json)
 - [environment and CPU details](../../evidence/campaign_v2/environment.json)
 - [independent checker](../../evidence/campaign_v2/independent_checker_output.json)
+- [formal HF cpu-upgrade receipt](../../evidence/campaign_v2/formal_hf_run_receipt.json)
 
 These are finite computational verdicts. The live judge has not evaluated this
 v2 candidate, so the current external score remains 6/12.
@@ -390,7 +403,15 @@ CPU information, Git SHA, seeds, and the paper-source hash are recorded in
 
 def source_page(record: dict[str, Any]) -> str:
     relative = Path(record["path"])
-    language = "python" if relative.suffix == ".py" else "toml" if relative.suffix == ".toml" else "text"
+    language = (
+        "python"
+        if relative.suffix == ".py"
+        else "toml"
+        if relative.suffix == ".toml"
+        else "json"
+        if relative.suffix == ".json"
+        else "text"
+    )
     text = (ROOT / relative).read_text(encoding="utf-8")
     return f"""# Complete source — `{relative.as_posix()}`
 
@@ -406,6 +427,7 @@ def run_output_page() -> str:
     summary = read_json(ARTIFACTS / "summary.json")
     environment = read_json(ARTIFACTS / "environment.json")
     independent = read_json(ARTIFACTS / "independent_checker_output.json")
+    formal_run = read_json(FORMAL_HF_RECEIPT)
     return f"""# V2 complete machine-output summary
 
 This page embeds the generated summary and independent audit so the result is
@@ -418,6 +440,10 @@ visible without relying on an external link or the historical toy script.
 ## Independent audit
 
 {json_fence(independent)}
+
+## Formal Hugging Face cpu-upgrade run receipt
+
+{json_fence(formal_run)}
 
 ## Environment
 

@@ -15,6 +15,7 @@ CANDIDATE = ROOT / "release" / "hf_space_candidate"
 RELEASE = ROOT / "release"
 PROTECTED_MANIFEST = ROOT / "provenance" / "protected_space_manifest.json"
 PUBLISHED_MANIFEST = RELEASE / "published_space_841c71_manifest.json"
+FORMAL_HF_RECEIPT = ROOT / "provenance" / "formal_hf_run_v2.json"
 FIXED_COMMAND = "uv run --frozen python repro/src/verify_mtr.py"
 BASE_REVISION = "841c71e9cae14bcef83c6ec1451e1e5f95443796"
 SOURCE_FILES = (
@@ -28,6 +29,7 @@ SOURCE_FILES = (
     "pyproject.toml",
     "uv.lock",
     ".python-version",
+    "provenance/formal_hf_run_v2.json",
 )
 
 
@@ -74,6 +76,38 @@ def main() -> int:
             and all(result["verdict"] == "VERIFIED" for result in summary["results"]),
         )
         require("independent_checker_passed", independent["all_passed"] is True)
+        formal_run = read_json(FORMAL_HF_RECEIPT)
+        require(
+            "formal_hf_cpu_upgrade_run_done",
+            formal_run["backend"] == "hf"
+            and formal_run["flavor"] == "cpu-upgrade"
+            and formal_run["status"] == "done"
+            and formal_run["independent_checker_passed"] is True
+            and formal_run["publication_performed"] is False,
+        )
+        require(
+            "formal_hf_run_fixed_command",
+            formal_run["fixed_command"] == FIXED_COMMAND,
+        )
+        require(
+            "formal_hf_run_all_six_verified",
+            len(formal_run["claim_results"]) == 6
+            and all(
+                result["verdict"] == "VERIFIED"
+                for result in formal_run["claim_results"]
+            ),
+        )
+        receipt_copy = (
+            CANDIDATE
+            / "evidence"
+            / "campaign_v2"
+            / "formal_hf_run_receipt.json"
+        )
+        require(
+            "formal_hf_receipt_embedded_unchanged",
+            receipt_copy.is_file()
+            and sha256(receipt_copy) == sha256(FORMAL_HF_RECEIPT),
+        )
         require(
             "fixed_command_matches",
             (ARTIFACTS / "exact_command.txt").read_text(encoding="utf-8").strip()
@@ -236,6 +270,15 @@ def main() -> int:
             "B d/(m n)" in claim2_page
             and "B^2 epsilon^2" in claim2_page
             and "Full-rate held-out aggregation" in claim2_page,
+        )
+        run_output_page = (
+            CANDIDATE / "pages" / "v2-run-output" / "page.md"
+        ).read_text(encoding="utf-8")
+        require(
+            "formal_hf_receipt_visible_in_logbook",
+            formal_run["orx_run_id"] in run_output_page
+            and formal_run["orx_log_sha256"] in run_output_page
+            and formal_run["hf_job_id"] in run_output_page,
         )
         source_manifest = read_json(
             CANDIDATE / "source" / "campaign_v2" / "manifest.json"
