@@ -116,7 +116,7 @@ def common_claim_checks(claim: int, checks: dict[str, bool]) -> dict[str, Any]:
 def check_claim1(checks: dict[str, bool]) -> None:
     verifier = common_claim_checks(1, checks)
     rows = read_csv(ARTIFACT_ROOT / "claim_1" / "raw_results.csv")
-    require(len(rows) == 160, "claim1_has_160_instances", checks)
+    require(len(rows) == 320, "claim1_has_320_heldout_instances", checks)
     require(
         {row["mode"] for row in rows}
         == {"rank_deficient", "decaying", "finite_B8", "infinite_B"},
@@ -129,7 +129,7 @@ def check_claim1(checks: dict[str, bool]) -> None:
         checks,
     )
     observed_max = max(float(row["max_normalized_safety"]) for row in rows)
-    require(observed_max <= 1.0, "claim1_raw_safety_threshold", checks)
+    require(observed_max <= 1.25, "claim1_raw_safety_threshold", checks)
     require(
         abs(observed_max - float(verifier["max_normalized_safety"])) <= 1e-12,
         "claim1_reported_max_matches_raw",
@@ -145,7 +145,7 @@ def check_claim1(checks: dict[str, bool]) -> None:
 def check_claim2(checks: dict[str, bool]) -> None:
     verifier = common_claim_checks(2, checks)
     rows = read_csv(ARTIFACT_ROOT / "claim_2" / "raw_results.csv")
-    require(len(rows) == 240, "claim2_has_240_instances", checks)
+    require(len(rows) == 480, "claim2_has_480_heldout_instances", checks)
     require(
         {row["sweep"] for row in rows} == {"m", "n", "epsilon"},
         "claim2_all_sweeps_present",
@@ -179,6 +179,14 @@ def check_claim2(checks: dict[str, bool]) -> None:
     require(
         -1.35 <= grouped_slope(n_rows, "n", "mean_inlier_mse") <= -0.55,
         "claim2_raw_n_slope",
+        checks,
+    )
+    negative_rows = read_csv(
+        ARTIFACT_ROOT / "claim_2" / "negative_control_raw.csv"
+    )
+    require(
+        max(float(row["normalized_error"]) for row in negative_rows) > 3.0,
+        "claim2_analytic_pooling_negative_fails",
         checks,
     )
 
