@@ -44,4 +44,16 @@ branches. No co-author or tool-signature lines are added.
 - `README.md`, `STATUS.md`, `SOURCE_MANIFEST.md`, `AUDIT_REPORT.md`, and
   `publication_gate.json` are present on `main`
 
-The final remote checks are recorded in the handoff after publication.
+## Verified remote state
+
+The GitHub API and `git ls-remote` checks completed on 2026-08-14:
+
+- Repository URL:
+  https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression
+- Default branch: `main`
+- Remote branch count: `9`
+- Remote HEAD: `refs/heads/main`
+- Legacy refs found: none
+- Local and remote branch tips agree for all nine branches
+- Reachable commit author and committer identities: only
+  `MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>`

@@ -38,6 +38,8 @@
       "orx/*",
       "publication/claim-campaign-20260723"
     ],
-    "cleanup_status": "PENDING"
+    "cleanup_status": "VERIFIED",
+    "remote_branch_count": 9,
+    "verified_at": "2026-08-14"
   }
 }
