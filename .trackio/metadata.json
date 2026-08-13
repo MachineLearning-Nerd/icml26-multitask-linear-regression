@@ -1,6 +1,11 @@
 {
-  "paper_arxiv": "2605.17126",
+  "paper_arxiv": "2605.17126v2",
   "paper_orid": "D5Ijcnz1L9",
+  "paper_title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+  "paper_authors": [
+    "Seok-Jin Kim"
+  ],
+  "repository_status": "VERIFIED_SCOPED",
   "tags": [
     "icml2026-repro",
     "paper-D5Ijcnz1L9"

@@ -33,7 +33,7 @@ and inserts a new first logbook section. It exposes:
 ## Formal compute receipt
 
 - Scientific branch:
-  `orx/judge-visible-implementation-and-full-transfer-r`
+  `research/judge-visible-v2`
 - Scientific Git SHA:
   `0b0ffd72a50d6879ac96162ab069cf2150996980`
 - ORX run: `051234c8-4514-4b0a-9686-17904ae11882`

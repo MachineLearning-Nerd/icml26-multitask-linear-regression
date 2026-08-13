@@ -19,7 +19,7 @@ REPORT_DIR = ROOT / "reports" / "claim-by-claim-reproduction"
 IMAGES = REPORT_DIR / "images"
 BRANCH_BASE = (
     "https://github.com/MachineLearning-Nerd/"
-    "icml26-repro-D5Ijcnz1L9-multitask-regression/tree/"
+    "icml26-multitask-linear-regression/tree/"
 )
 
 
@@ -377,12 +377,12 @@ squared penalty has a visible positive gap.
 
 | Experiment | Purpose | Outcome |
 |---|---|---|
-| [judged baseline]({BRANCH_BASE}orx/judged-4-12-baseline-with-locked-uv-environment) | lock uv and reproduce historical output | reproduced; externally judged 4/12 |
-| [faithful solver]({BRANCH_BASE}orx/faithful-seminorm-solver-and-direct-claim-contra) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
-| [theory-sized q]({BRANCH_BASE}orx/theory-sized-q-and-adversarial-pooling-control) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
-| [held-out winner]({BRANCH_BASE}orx/held-out-constants-and-analytic-negative-control) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
-| [durable v1 release]({BRANCH_BASE}orx/durable-evidence-and-publication-artifacts) | report, notebook, protected Space subset | released; judge assigned six TOY verdicts because code was not visible |
-| [judge-visible v2]({BRANCH_BASE}orx/judge-visible-implementation-and-full-transfer-r) | embed full code/output and add full-rate Claim 2 factorial | this cumulative run |
+| [judged baseline]({BRANCH_BASE}baseline/judged-4-12) | lock uv and reproduce historical output | reproduced; externally judged 4/12 |
+| [faithful solver]({BRANCH_BASE}research/faithful-seminorm) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
+| [theory-sized q]({BRANCH_BASE}research/theory-sized-q) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
+| [held-out winner]({BRANCH_BASE}research/held-out-validation) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
+| [durable v1 release]({BRANCH_BASE}release/durable-v1) | report, notebook, protected Space subset | released; judge assigned six TOY verdicts because code was not visible |
+| [judge-visible v2]({BRANCH_BASE}research/judge-visible-v2) | embed full code/output and add full-rate Claim 2 factorial | this cumulative run |
 
 Every experiment used the exact command:
 

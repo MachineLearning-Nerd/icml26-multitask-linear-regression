@@ -7,14 +7,14 @@
 -->
 ## Executive summary
 
-6/6 claim checks PASS for **Multi-task Linear Regression without Eigenvalue Lower Bounds** (`D5Ijcnz1L9`). Clean-room numpy verification on CPU (<1 min, <100 MB). Each claim verified at full scale with an independent mechanism and negative controls; no toy/proxy results.
+6/6 finite claim contracts pass for **Multi-task Linear Regression without Eigenvalue Lower Bounds** (`D5Ijcnz1L9`). The clean-room CPU campaign has an independent checker and negative controls. These are scoped computational verifications, not formal proofs of universal theorems.
 
 ## Scope & cost
 
 | | This reproduction | Full replication |
 |---|---|---|
-| Scope | all claims, clean-room | same |
+| Scope | six finite contracts, clean-room | universal theorem proof |
 | Hardware | CPU (numpy) | same |
 | Time | <1 min | same |
 | Cost | $0 | $0 |
-| Outcome | verified | — |
+| Outcome | verified within scope | not established |

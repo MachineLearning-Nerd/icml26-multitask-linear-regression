@@ -2,13 +2,20 @@
   "schema_version": 1,
   "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",
   "emoji": "🎯",
-  "space_id": null,
-  "paper": null,
+  "space_id": "DineshAI/D5Ijcnz1L9",
+  "paper": {
+    "arxiv": "2605.17126v2",
+    "openreview": "D5Ijcnz1L9",
+    "title": "Multi-task Linear Regression without Eigenvalue Lower Bounds: Adaptivity, Robustness, and Safety",
+    "authors": [
+      "Seok-Jin Kim"
+    ]
+  },
   "tags": [
     "icml2026-repro",
     "paper-D5Ijcnz1L9"
   ],
-  "updated_at": "2026-07-21T14:54:08+00:00",
+  "updated_at": "2026-08-14T00:00:00+00:00",
   "root": {
     "slug": "index",
     "title": "Repro - Multi-task Linear Regression without Eigenvalue Lower Bounds",

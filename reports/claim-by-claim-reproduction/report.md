@@ -109,13 +109,13 @@ squared penalty has a visible positive gap.
 
 | Experiment | Purpose | Outcome |
 |---|---|---|
-| [judged baseline](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/judged-4-12-baseline-with-locked-uv-environment) | lock uv and reproduce historical output | reproduced; externally judged 4/12 |
-| [faithful solver](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/faithful-seminorm-solver-and-direct-claim-contra) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
-| [theory-sized q](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/theory-sized-q-and-adversarial-pooling-control) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
-| [held-out winner](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/held-out-constants-and-analytic-negative-control) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
-| [durable v1 release](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-evidence-and-publication-artifacts) | report, notebook, protected Space subset | released; judge assigned six TOY verdicts because code was not visible |
-| [judge-visible v2](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/judge-visible-implementation-and-full-transfer-r) | embed full code/output and add full-rate Claim 2 factorial | this cumulative run |
-| [durable v2 candidate](https://github.com/MachineLearning-Nerd/icml26-repro-D5Ijcnz1L9-multitask-regression/tree/orx/durable-v2-candidate-with-hf-cpu-receipt) | embed the formal HF run receipt and validate the text-only candidate | release gate PASS; published at `615f505c…` |
+| [judged baseline](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/baseline/judged-4-12) | lock uv and reproduce historical output | reproduced; externally judged 4/12 |
+| [faithful solver](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/research/faithful-seminorm) | replace squared penalty; direct contracts | fail-closed: Claims 1–2 blocked |
+| [theory-sized q](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/research/theory-sized-q) | source-compliant q, stronger control | fail-closed: Claims 1–2 blocked |
+| [held-out winner](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/research/held-out-validation) | disjoint validation seeds; analytic control | six VERIFIED; independent check PASS |
+| [durable v1 release](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/release/durable-v1) | report, notebook, protected Space subset | released; judge assigned six TOY verdicts because code was not visible |
+| [judge-visible v2](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/research/judge-visible-v2) | embed full code/output and add full-rate Claim 2 factorial | this cumulative run |
+| [durable v2 candidate](https://github.com/MachineLearning-Nerd/icml26-multitask-linear-regression/tree/release/durable-v2) | embed the formal HF run receipt and validate the text-only candidate | release gate PASS; published at `615f505c…` |
 
 Every experiment used the exact command:
 

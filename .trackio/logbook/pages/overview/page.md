@@ -10,4 +10,10 @@
 OpenReview: https://openreview.net/forum?id=D5Ijcnz1L9
 arXiv: https://arxiv.org/abs/2605.17126
 
-Clean-room CPU reproduction. 6 anchored claims (12 possible points). All claims verified at full scale.
+Clean-room CPU reproduction. 6 anchored claims (12 possible points). All
+finite contracts are verified at full scale within their documented scope.
+
+Repository status: six finite machine contracts are
+`VERIFIED_SCOPED`; this does not claim formal proof of the paper's universal
+theorems. The current authoritative evidence is the committed campaign-v2
+artifact tree.
